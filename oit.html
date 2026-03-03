@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คลังข้อมูล OIT | อบต. ลาดบัวขาว</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --accent-orange: #f97316;
+            --orange-light: #fff7ed;
+            --white: #ffffff;
+            --text-dark: #334155;
+            --text-gray: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Thai', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        /* จัด Layout ให้ Footer อยู่ล่างสุดเสมอ */
+        body { 
+            background-color: var(--primary-blue); 
+            color: var(--white); 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 4px solid var(--accent-orange);
+            position: sticky; top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            width: 35px; height: 35px;
+            background-color: #f1f5f9;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            transition: 0.2s;
+        }
+        
+        .back-btn:active { transform: scale(0.9); background-color: #e2e8f0; }
+
+        header h1 {
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Main Content --- */
+        .container { 
+            padding: 20px; 
+            max-width: 600px; 
+            margin: 0 auto; 
+            flex: 1; 
+            width: 100%; 
+        }
+
+        .page-intro {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        .page-intro h2 { font-size: 1.3rem; color: var(--accent-orange); margin-bottom: 5px; }
+        .page-intro p { font-size: 0.9rem; color: #e2e8f0; font-weight: 300; }
+
+        .oit-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .oit-header {
+            background-color: #f8fafc;
+            color: var(--primary-blue);
+            padding: 15px 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .oit-header .badge {
+            background-color: var(--accent-orange);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+
+        /* --- Document Items List --- */
+        .doc-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .doc-item:last-child { border-bottom: none; }
+
+        /* กล่องไอคอนสวยๆ */
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: var(--orange-light);
+            color: var(--accent-orange);
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            flex-shrink: 0;
+            transition: 0.3s;
+        }
+
+        /* ข้อมูลเอกสาร */
+        .doc-info { flex: 1; }
+        .doc-title { color: var(--text-dark); font-weight: 700; font-size: 1rem; margin-bottom: 4px; transition: 0.2s; }
+        .doc-desc { color: var(--text-gray); font-size: 0.8rem; font-weight: 400; line-height: 1.4; }
+
+        /* ไอคอนดาวน์โหลดด้านขวา */
+        .download-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            display: flex; justify-content: center; align-items: center;
+            color: #94a3b8;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover & Active Effects */
+        .doc-item:hover, .doc-item:active {
+            background-color: #fafaf9;
+            padding-left: 25px; /* เลื่อนขวาเบาๆ */
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .doc-item:hover .icon-box, .doc-item:active .icon-box {
+            background-color: var(--accent-orange);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .doc-item:hover .doc-title { color: var(--primary-blue); }
+        .doc-item:hover .download-btn, .doc-item:active .download-btn {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+            transform: translateY(2px);
+        }
+
+        /* --- Footer Styles --- */
+        footer {
+            background-color: #0d1321;
+            color: var(--white);
+            padding: 40px 20px 20px;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+
+        .footer-container { max-width: 800px; margin: 0 auto; }
+        .footer-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .footer-logo { width: 50px; height: 50px; background-color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .footer-title { font-size: 1.15rem; font-weight: 700; }
+        .footer-contact { margin-bottom: 25px; line-height: 1.8; }
+        .contact-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+        .contact-row i { color: var(--accent-orange); margin-top: 5px; width: 20px; text-align: center; font-size: 1rem; }
+        .email-highlight { color: var(--accent-orange); font-weight: 700; }
+
+        .internal-phone-box {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .internal-title { font-weight: 700; font-size: 1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .internal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; font-size: 0.85rem; }
+        @media (min-width: 600px) { .internal-grid { grid-template-columns: 1fr 1fr; } }
+        .internal-grid span { font-weight: 700; }
+
+        .footer-bottom { text-align: center; font-size: 0.75rem; color: #94a3b8; padding-top: 20px; border-top: 1px solid #1e293b; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h1>การเปิดเผยข้อมูล OIT</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="page-intro">
+            <h2>หมวดที่ 1: ข้อมูลพื้นฐาน</h2>
+            <p>กรุณาคลิกที่รายการเอกสารเพื่อดาวน์โหลดไฟล์ PDF</p>
+        </div>
+
+        <div class="oit-card">
+            <div class="oit-header">
+                <span>รายการข้อมูลสาธารณะ</span>
+                <span class="badge">5 รายการ</span>
+            </div>
+            
+            <a href="blank.pdf" download="O1_โครงสร้างหน่วยงาน.pdf" class="doc-item">
+                <div class="icon-box"><i class="fas fa-sitemap"></i></div>
+                <div class="doc-info">
+                    <div class="doc-title"> โครงสร้างหน่วยงาน</div>
+                    <div class="doc-desc">แผนผังโครงสร้างการบริหารราชการของหน่วยงาน</div>
+                </div>
+                <div class="download-btn"><i class="fas fa-download"></i></div>
+            </a>
+
+            <a href="blank.pdf" download="O2_ข้อมูลผู้บริหาร.pdf" class="doc-item">
+                <div class="icon-box"><i class="fas fa-user-tie"></i></div>
+                <div class="doc-info">
+                    <div class="doc-title"> ข้อมูลผู้บริหาร</div>
+                    <div class="doc-desc">รายนามคณะผู้บริหารและหัวหน้าส่วนราชการ</div>
+                </div>
+                <div class="download-btn"><i class="fas fa-download"></i></div>
+            </a>
+
+            <a href="blank.pdf" download="O3_อำนาจหน้าที่.pdf" class="doc-item">
+                <div class="icon-box"><i class="fas fa-scale-balanced"></i></div>
+                <div class="doc-info">
+                    <div class="doc-title"> อำนาจหน้าที่</div>
+                    <div class="doc-desc">ข้อมูลหน้าที่และอำนาจตามกฎหมายจัดตั้ง</div>
+                </div>
+                <div class="download-btn"><i class="fas fa-download"></i></div>
+            </a>
+
+            <a href="blank.pdf" download="O4_แผนยุทธศาสตร์.pdf" class="doc-item">
+                <div class="icon-box"><i class="fas fa-map-location-dot"></i></div>
+                <div class="doc-info">
+                    <div class="doc-title"> แผนยุทธศาสตร์</div>
+                    <div class="doc-desc">แผนพัฒนาท้องถิ่นและยุทธศาสตร์การทำงาน</div>
+                </div>
+                <div class="download-btn"><i class="fas fa-download"></i></div>
+            </a>
+
+            <a href="blank.pdf" download="O5_ข้อมูลการติดต่อ.pdf" class="doc-item">
+                <div class="icon-box"><i class="fas fa-address-book"></i></div>
+                <div class="doc-info">
+                    <div class="doc-title"> ข้อมูลการติดต่อ</div>
+                    <div class="doc-desc">สถานที่ตั้ง เบอร์โทรศัพท์ และช่องทางสื่อสาร</div>
+                </div>
+                <div class="download-btn"><i class="fas fa-download"></i></div>
+            </a>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-header">
+                <div class="footer-logo">
+                    <i class="fas fa-university" style="color: var(--primary-blue); font-size: 1.5rem;"></i>
+                </div>
+                <div class="footer-title">องค์การบริหารส่วนตำบลลาดบัวขาว</div>
+            </div>
+
+            <div class="footer-contact">
+                <div class="contact-row">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>หมู่ที่ 4 ตำบลลาดบัวขาว อำเภอบ้านโป่ง จังหวัดราชบุรี 70110</div>
+                </div>
+                <div class="contact-row">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>โทรศัพท์: 0-3274-3118</div>
+                </div>
+                <div class="contact-row">
+                    <i class="fas fa-envelope"></i>
+                    <div>อีเมล: <span class="email-highlight">saraban@ladbuakhaw.go.th</span></div>
+                </div>
+            </div>
+
+            <div class="internal-phone-box">
+                <div class="internal-title">
+                    <i class="fas fa-phone-volume" style="color: #fff;"></i> เบอร์ติดต่อสายภายใน
+                </div>
+                <div class="internal-grid">
+                    <div><span>สำนักปลัด:</span> 0-3274-3118 ต่อ 103</div>
+                    <div><span>กองคลัง:</span> 0-3274-3118 ต่อ 105</div>
+                    <div><span>กองช่าง:</span> 0-3274-3118 ต่อ 107</div>
+                    <div><span>กองการศึกษาฯ:</span> 0-3274-3118 ต่อ 109</div>
+                    <div><span>งานป้องกันฯ:</span> 0-3274-3118 ต่อ 114</div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                ลิขสิทธิ์ © 2560 - 2569 องค์การบริหารส่วนตำบลลาดบัวขาว
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

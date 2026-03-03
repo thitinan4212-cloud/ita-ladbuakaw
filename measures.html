@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มาตรการป้องกันการทุจริต | อบต. ลาดบัวขาว</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --blue: #1e3a8a; --orange: #f97316; --dark: #0b1325; --bg: #f1f5f9; --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Thai', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); overflow-x: hidden; color: #334155; }
+
+        /* Sidebar & Overlay */
+        .sidebar { position: fixed; top: 0; right: -100%; width: 280px; height: 100%; background: var(--blue); z-index: 2000; transition: 0.4s; padding: 30px 20px; box-shadow: -5px 0 25px rgba(0,0,0,0.3); overflow-y: auto; }
+        .sidebar.active { right: 0; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; z-index: 1500; backdrop-filter: blur(2px); }
+        .overlay.active { display: block; }
+        .close-btn { color: var(--white); font-size: 2rem; text-align: right; cursor: pointer; margin-bottom: 10px; }
+        .sidebar-item { color: rgba(255,255,255,0.85); text-decoration: none; display: flex; align-items: center; gap: 15px; padding: 18px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 1rem; }
+        .sidebar-item.active-menu { color: var(--white); font-weight: 700; border-left: 4px solid var(--orange); background: rgba(255,255,255,0.05); padding-left: 15px; }
+
+        /* Header */
+        header { background: var(--blue); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; color: var(--white); position: sticky; top: 0; z-index: 1000; border-bottom: 4px solid var(--orange); }
+        .circle-logo { width: 42px; height: 42px; background: var(--white); border-radius: 50%; padding: 2px; object-fit: cover; border: 2px solid var(--orange); }
+
+        /* Content & Back Button */
+        .container { padding: 20px; max-width: 500px; margin: 0 auto; min-height: 80vh; }
+        .btn-back-circle { width: 45px; height: 45px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--blue); text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; border: 1px solid #e2e8f0; font-size: 1.2rem; transition: 0.3s; }
+        .btn-back-circle:active { background: var(--orange); color: white; border-color: var(--orange); }
+        .card { background: var(--white); border-radius: 20px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #f1f5f9; }
+
+        /* Footer */
+        footer { background-color: var(--dark); color: #ffffff; padding: 40px 20px 20px; margin-top: 40px; }
+        .f-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .f-header img { width: 70px; height: 70px; border-radius: 50%; background: white; padding: 2px; }
+        .f-header h3 { font-size: 1.1rem; margin-bottom: 5px; font-weight: 700; }
+        .f-header p { font-size: 0.85rem; color: #cbd5e1; }
+        .f-contact { font-size: 0.9rem; line-height: 1.8; margin-bottom: 25px; }
+        .f-contact .email { color: var(--orange); font-weight: 700; }
+        .f-internal h4 { font-size: 1rem; font-weight: 700; margin-bottom: 15px; }
+        .f-internal p { font-size: 0.9rem; line-height: 1.8; }
+        .f-divider { border: none; border-top: 2px solid rgba(255,255,255,0.2); margin: 30px 0 20px; }
+        .f-bottom { text-align: center; font-size: 0.8rem; color: #cbd5e1; }
+        .f-bottom p { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="sidebar" id="sidebar">
+    <div class="close-btn" onclick="toggleMenu()">&times;</div>
+    <div style="text-align:center; margin-bottom:30px;">
+        <img src="logo.png" class="circle-logo" style="width: 85px; height: 85px; border-width: 3px;">
+        <p style="color:var(--white); margin-top:15px; font-weight:700;">อบต. ลาดบัวขาว</p>
+    </div>
+    <a href="#" class="sidebar-item"><i class="fas fa-home"></i> หน้าหลัก</a>
+    <a href="#" class="sidebar-item"><i class="fas fa-info-circle"></i> ข้อมูล อบต.ลาดบัวขาว</a>
+    <a href="#" class="sidebar-item"><i class="fas fa-users"></i> บุคลากร</a>
+    <a href="#" class="sidebar-item"><i class="fas fa-hands-helping"></i> บริการประชาชน</a>
+    <a href="#" class="sidebar-item active-menu"><i class="fas fa-star"></i> ITA</a>
+    <a href="#" class="sidebar-item"><i class="fas fa-phone-alt"></i> ติดต่อ อบต</a>
+</div>
+
+<header>
+    <div style="display: flex; align-items: center; gap: 12px; font-weight: 700;">
+        <img src="logo.png" class="circle-logo">อบต. ลาดบัวขาว
+    </div>
+    <i class="fas fa-bars fa-lg" onclick="toggleMenu()" style="cursor:pointer;"></i>
+</header>
+
+<div class="container">
+    <a href="index.html" class="btn-back-circle"><i class="fas fa-arrow-left"></i></a>
+
+    <h2 style="color: var(--blue); margin-bottom: 25px; border-left: 5px solid var(--orange); padding-left: 15px;">มาตรการป้องกันการทุจริต</h2>
+
+    <div class="card" style="border-left: 5px solid var(--orange);">
+        <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
+            <i class="fas fa-hand-holding-heart fa-2x" style="color: var(--blue);"></i>
+            <h3 style="color:var(--blue); font-size:1.1rem;">นโยบาย No Gift Policy</h3>
+        </div>
+        <p style="font-size:0.9rem; color:#64748b; line-height:1.6;">การงดรับของขวัญและของกำนัลทุกชนิดจากการปฏิบัติหน้าที่ ทั้งในก่อน ขณะ และหลังการปฏิบัติหน้าที่ เพื่อเสริมสร้างวัฒนธรรมความซื่อสัตย์สุจริต</p>
+    </div>
+
+    <div class="card" style="border-left: 5px solid var(--blue);">
+        <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
+            <i class="fas fa-search-dollar fa-2x" style="color: var(--blue);"></i>
+            <h3 style="color:var(--blue); font-size:1.1rem;">การประเมินความเสี่ยง</h3>
+        </div>
+        <p style="font-size:0.9rem; color:#64748b; line-height:1.6;">รายงานการวิเคราะห์และประเมินผลความเสี่ยงของการดำเนินงานที่อาจก่อให้เกิดการทุจริตหรือผลประโยชน์ทับซ้อนประจำปี</p>
+    </div>
+
+    <div class="card" style="background:var(--blue); color:var(--white); border:none; text-align:center; padding:35px 20px;">
+        <i class="fas fa-bullhorn fa-3x" style="color:var(--orange); margin-bottom:15px;"></i>
+        <h3 style="margin-bottom:10px; font-size:1.2rem;">ช่องทางแจ้งเบาะแส</h3>
+        <p style="font-size:0.85rem; opacity:0.9; margin-bottom:20px;">พบเห็นเจ้าหน้าที่ทุจริต หรือบริการไม่โปร่งใส แจ้งเรื่องร้องเรียนได้ทันที (ข้อมูลถูกเก็บเป็นความลับ)</p>
+        <button style="width:100%; padding:16px; border-radius:12px; border:none; background:var(--white); color:var(--blue); font-weight:700; cursor:pointer; transition:0.3s; box-shadow:0 4px 10px rgba(0,0,0,0.2);"
+                onmousedown="this.style.backgroundColor='#f97316'; this.style.color='#ffffff';"
+                onmouseup="this.style.backgroundColor='#ffffff'; this.style.color='#1e3a8a';"
+                ontouchstart="this.style.backgroundColor='#f97316'; this.style.color='#ffffff';"
+                ontouchend="this.style.backgroundColor='#ffffff'; this.style.color='#1e3a8a';">
+            <i class="fas fa-paper-plane"></i> ส่งเรื่องร้องเรียน
+        </button>
+    </div>
+</div>
+
+<footer>
+    <div class="f-header">
+        <img src="logo.png" alt="โลโก้">
+        <div class="f-header-text">
+            <h3>องค์การบริหารส่วนตำบลลาดบัวขาว</h3>
+            <p>อำเภอบ้านโป่ง จังหวัดราชบุรี 70110</p>
+        </div>
+    </div>
+    <div class="f-contact">
+        <p>หมู่ที่ 4 ตำบลลาดบัวขาว อำเภอบ้านโป่ง จังหวัดราชบุรี 70110</p>
+        <p>โทรศัพท์ 0-3274-3118</p>
+        <p>อีเมล : <span class="email">saraban@ladbuakhaw.go.th</span></p>
+    </div>
+    <div class="f-internal">
+        <h4>เบอร์ติดต่อสายภายใน</h4>
+        <p>สำนักปลัด : 0-3274-3118 ต่อ 103</p>
+        <p>กองคลัง : 0-3274-3118 ต่อ 105</p>
+        <p>กองช่าง : 0-3274-3118 ต่อ 107</p>
+        <p>กองการศึกษาฯ : 0-3274-3118 ต่อ 109</p>
+        <p>งานป้องกันฯ : 0-3274-3118 ต่อ 114</p>
+    </div>
+    <hr class="f-divider">
+    <div class="f-bottom">
+        <p>นโยบายการคุ้มครองข้อมูลส่วนบุคคล</p>
+        <p>ลิขสิทธิ์ © 2560–2569 องค์การบริหารส่วนตำบลลาดบัวขาว จังหวัดราชบุรี</p>
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('sidebar').classList.toggle('active');
+        document.getElementById('overlay').classList.toggle('active');
+        document.body.style.overflow = document.getElementById('sidebar').classList.contains('active') ? 'hidden' : 'auto';
+    }
+</script>
+</body>
+</html>

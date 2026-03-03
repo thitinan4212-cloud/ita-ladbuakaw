@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การจัดซื้อจัดจ้าง | อบต. ลาดบัวขาว</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --accent-orange: #f97316;
+            --white: #ffffff;
+            --bg-dark: #0d1321;
+            --text-main: #334155;
+            --text-sub: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Thai', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background-color: var(--primary-blue); 
+            color: var(--white); 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 4px solid var(--accent-orange);
+            position: sticky; top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            width: 35px; height: 35px;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover { background-color: #f1f5f9; color: var(--accent-orange); }
+        .back-btn:active { transform: scale(0.9); }
+
+        header h1 {
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* --- Content Area --- */
+        .container { 
+            padding: 30px 15px; 
+            max-width: 600px; 
+            margin: 0 auto; 
+            flex: 1; 
+            width: 100%; 
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .page-header p:first-child { font-weight: 500; font-size: 1rem; margin-bottom: 5px; }
+        .page-header p:last-child { font-size: 0.85rem; opacity: 0.8; font-weight: 300;}
+
+        .procurement-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            color: var(--text-main);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .procurement-header {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #ff9248 100%);
+            color: var(--white);
+            padding: 18px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .document-item {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        .document-item:last-child { border-bottom: none; }
+
+        .item-icon-container {
+            width: 45px; height: 45px;
+            background-color: #eff6ff;
+            border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            margin-right: 18px;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .item-text-container { display: flex; flex-direction: column; }
+        .doc-title { font-weight: 500; font-size: 1rem; color: var(--text-main); transition: 0.3s; }
+        .doc-subtitle { font-size: 0.8rem; color: var(--text-sub); margin-top: 2px; }
+
+        .dl-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%;
+            background-color: #f1f5f9;
+            color: #94a3b8;
+            display: flex; justify-content: center; align-items: center;
+            transition: 0.3s;
+        }
+
+        /* Hover Effects */
+        .document-item:hover { background-color: #f8fafc; transform: translateY(-2px); }
+        .document-item:hover .item-icon-container { background-color: var(--primary-blue); color: var(--white); }
+        .document-item:hover .doc-title { color: var(--primary-blue); }
+        .document-item:hover .dl-btn { background-color: var(--accent-orange); color: var(--white); transform: rotate(360deg); }
+
+        /* --- Footer (Full Version จาก last.png) --- */
+        footer {
+            background-color: var(--bg-dark);
+            color: var(--white);
+            padding: 40px 20px 20px;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+
+        .footer-container { max-width: 800px; margin: 0 auto; }
+        
+        .footer-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-circle {
+            width: 50px; height: 50px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .footer-org-name { font-size: 1.15rem; font-weight: 700; }
+
+        .footer-contact-main { margin-bottom: 25px; line-height: 1.8; }
+        .contact-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+        .contact-row i { color: var(--accent-orange); margin-top: 5px; width: 20px; text-align: center; }
+        .highlight-email { color: var(--accent-orange); font-weight: 700; text-decoration: none; }
+
+        /* กล่องเบอร์ภายใน */
+        .ext-box {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .ext-title { font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .ext-grid { display: grid; grid-template-columns: 1fr; gap: 12px; font-size: 0.85rem; }
+        @media (min-width: 600px) { .ext-grid { grid-template-columns: 1fr 1fr; } }
+        .ext-grid span { font-weight: 700; color: #cbd5e1; }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            padding-top: 20px;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h1>การจัดซื้อจัดจ้าง</h1>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <p>หมวดข้อมูลการจัดซื้อจัดจ้างและการจัดหาพัสดุ</p>
+            <p>องค์การบริหารส่วนตำบลลาดบัวขาว เพื่อความโปร่งใสและตรวจสอบได้</p>
+        </div>
+
+        <div class="procurement-card">
+            <div class="procurement-header">
+                <i class="fas fa-file-invoice-dollar" style="margin-right: 8px;"></i> เอกสารดาวน์โหลด (PDF)
+            </div>
+            
+            <a href="blank.pdf" download="O13_แผนการจัดซื้อจัดจ้างประจำปี.pdf" class="document-item">
+                <div class="item-left">
+                    <div class="item-icon-container"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="item-text-container">
+                        <div class="doc-title">แผนการจัดซื้อจัดจ้าง</div>
+                        <div class="doc-subtitle">แผนประจำปีงบประมาณ 2569</div>
+                    </div>
+                </div>
+                <div class="dl-btn"><i class="fas fa-file-download"></i></div>
+            </a>
+
+            <a href="blank.pdf" download="O14_ประกาศจัดซื้อจัดจ้าง.pdf" class="document-item">
+                <div class="item-left">
+                    <div class="item-icon-container"><i class="fas fa-bullhorn"></i></div>
+                    <div class="item-text-container">
+                        <div class="doc-title">ประกาศจัดซื้อจัดจ้าง</div>
+                        <div class="doc-subtitle">ประกาศเชิญชวน / ผลการพิจารณา</div>
+                    </div>
+                </div>
+                <div class="dl-btn"><i class="fas fa-file-download"></i></div>
+            </a>
+
+            <a href="blank.pdf" download="O15_สรุปผลการจัดซื้อจัดจ้างรายเดือน.pdf" class="document-item">
+                <div class="item-left">
+                    <div class="item-icon-container"><i class="fas fa-file-contract"></i></div>
+                    <div class="item-text-container">
+                        <div class="doc-title">สรุปผลการจัดซื้อรายเดือน</div>
+                        <div class="doc-subtitle">แบบ สขร. 1 ประจำเดือนล่าสุด</div>
+                    </div>
+                </div>
+                <div class="dl-btn"><i class="fas fa-file-download"></i></div>
+            </a>
+
+            <a href="blank.pdf" download="O16_รายงานผลการจัดซื้อจัดจ้างประจำปี.pdf" class="document-item">
+                <div class="item-left">
+                    <div class="item-icon-container"><i class="fas fa-archive"></i></div>
+                    <div class="item-text-container">
+                        <div class="doc-title">รายงานผลประจำปี</div>
+                        <div class="doc-subtitle">สรุปผลการจัดหาพัสดุประจำปีที่ผ่านมา</div>
+                    </div>
+                </div>
+                <div class="dl-btn"><i class="fas fa-file-download"></i></div>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-header">
+                <div class="footer-logo-circle">
+                    <i class="fas fa-university" style="color: var(--primary-blue); font-size: 1.5rem;"></i>
+                </div>
+                <div class="footer-org-name">องค์การบริหารส่วนตำบลลาดบัวขาว</div>
+            </div>
+
+            <div class="footer-contact-main">
+                <div class="contact-row">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>หมู่ที่ 4 ตำบลลาดบัวขาว อำเภอบ้านโป่ง จังหวัดราชบุรี 70110</div>
+                </div>
+                <div class="contact-row">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>โทรศัพท์: 0-3274-3118</div>
+                </div>
+                <div class="contact-row">
+                    <i class="fas fa-envelope"></i>
+                    <div>อีเมล: <a href="mailto:saraban@ladbuakhaw.go.th" class="highlight-email">saraban@ladbuakhaw.go.th</a></div>
+                </div>
+            </div>
+
+            <div class="ext-box">
+                <div class="ext-title">
+                    <i class="fas fa-phone-volume"></i> เบอร์ติดต่อสายภายใน
+                </div>
+                <div class="ext-grid">
+                    <div><span>สำนักปลัด:</span> 0-3274-3118 ต่อ 103</div>
+                    <div><span>กองคลัง:</span> 0-3274-3118 ต่อ 105</div>
+                    <div><span>กองช่าง:</span> 0-3274-3118 ต่อ 107</div>
+                    <div><span>กองการศึกษาฯ:</span> 0-3274-3118 ต่อ 109</div>
+                    <div><span>งานป้องกันฯ:</span> 0-3274-3118 ต่อ 114</div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                ลิขสิทธิ์ © 2560 - 2569 องค์การบริหารส่วนตำบลลาดบัวขาว
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
